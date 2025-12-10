@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataVision AI Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <h2>DataVision<span class="neon-text">AI</span></h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active">Veri Paneli / Grafik Yorumlayıcı</li>
+                </ul>
+            </nav>
+
+            <div class="control-panel">
+                <h3>Veri Yükleme</h3>
+                <div class="input-group">
+                    <label>CSV Dosyası</label>
+                    <input type="file" id="csvFile" accept=".csv" />
+                </div>
+                <div class="input-group">
+                    <label>Ayraç (Separator)</label>
+                    <select id="separator">
+                        <option value=",">Virgül (,)</option>
+                        <option value=";">Noktalı Virgül (;)</option>
+                    </select>
+                </div>
+                <button id="uploadBtn" class="neon-btn">Veriyi Yükle</button>
+            </div>
+
+            <div class="control-panel locked" id="chartControls">
+                <h3>Grafik Ayarları</h3>
+
+                <div class="input-group">
+                    <label>Grafik Türü</label>
+                    <select id="chartType">
+                        <option value="line">Line</option>
+                        <option value="bar">Bar</option>
+                        <option value="scatter">Scatter</option>
+                        <option value="heatmap">Heatmap</option>
+                        <option value="area">Area</option>
+                        <option value="stacked_area">Stacked Area</option>
+                        <option value="donut">Donut</option>
+                        <option value="histogram">Histogram</option>
+                        <option value="boxplot">Boxplot</option>
+                        <option value="bubble">Bubble</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>X Ekseni</label>
+                    <select id="xAxis"></select>
+                </div>
+
+                <div class="input-group">
+                    <label>Y Ekseni</label>
+                    <select id="yAxis"></select>
+                </div>
+
+                <button id="generateBtn" class="neon-btn secondary">Grafik Oluştur</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="glass">
+                <h1>Analiz Paneli</h1>
+            </header>
+
+            <div class="visualization-area glass">
+                <div id="loading" class="hidden">Grafik Oluşturuluyor...</div>
+                <div id="canvas-container">
+                    <p class="placeholder-text">Lütfen veri yükleyip grafik oluşturun.</p>
+                    <img id="chartImage" src="" alt="Chart Visualization" class="hidden" />
+                </div>
+                <div class="action-bar hidden" id="actionBar">
+                    <a id="downloadLink" href="#" download="chart_output.png" class="neon-btn small">PNG İndir</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
